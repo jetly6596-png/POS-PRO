@@ -1,0 +1,59 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; background: #eef2f7; color: #0f172a }
+h1 { font-size: 24px; margin: 0 0 14px } h2, h3 { margin: 0 0 10px }
+button, input, select { font: inherit; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; background: #fff; color: inherit }
+button { cursor: pointer; font-weight: 600 } button:disabled { opacity: .5; cursor: default }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff }
+button.danger { color: #dc2626 }
+button.link { border: 0; background: none; color: #2563eb }
+label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #64748b; font-weight: 600 }
+label input, label select { color: #0f172a; font-weight: 400; font-size: 15px }
+label.check { flex-direction: row; align-items: center }
+.layout { display: flex; min-height: 100vh }
+nav { width: 215px; flex: none; background: #0f172a; color: #fff; padding: 18px 10px; display: flex; flex-direction: column; gap: 4px }
+nav p { color: #94a3b8; margin: 0 0 12px }
+nav button { background: none; border: 0; color: #e2e8f0; text-align: left }
+nav button.active { background: #2563eb }
+nav .out { margin-top: auto; color: #fca5a5 }
+main { flex: 1; min-width: 0; padding: 22px }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin: 12px 0 }
+.center { max-width: 380px; margin: 10vh auto; display: flex; flex-direction: column; gap: 12px }
+.narrow { max-width: 520px; display: flex; flex-direction: column; gap: 12px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 8px }
+.row h3 { width: auto; margin-right: auto }
+form.row h3 { width: 100% }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px }
+.stat { margin: 4px 0 } .stat span { color: #64748b; font-size: 13px; display: block } .stat strong { font-size: 22px }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 12px }
+.two > * { min-width: 0 }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap }
+th { font-size: 13px; color: #64748b }
+tr.low { background: #fef3c7 } tr.out { background: #fee2e2 } tr.void { color: #94a3b8 }
+.actions button { padding: 4px 9px; margin-right: 4px; font-size: 13px }
+.muted { color: #64748b }
+.note { background: #dcfce7; padding: 10px 12px; border-radius: 8px } .note.error { background: #fee2e2; color: #991b1b }
+.bar { display: grid; grid-template-columns: 90px 1fr 90px; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0 }
+.bar div { background: #f1f5f9; border-radius: 4px } .bar i { display: block; height: 14px; background: #2563eb; border-radius: 4px }
+.bar b { text-align: right }
+.chip { background: #e2e8f0; border-radius: 99px; padding: 4px 12px }
+.chip button { border: 0; background: none; padding: 0 0 0 8px }
+.count { width: 90px } .neg { color: #dc2626; font-weight: 700 } .pos { color: #16a34a; font-weight: 700 }
+.code { font: 700 26px Consolas, monospace; letter-spacing: 3px; user-select: all; overflow-wrap: anywhere }
+.overlay { position: fixed; inset: 0; background: #0f172a99; display: grid; place-items: center; padding: 12px }
+.receipt { width: min(360px, 100%); max-height: 94vh; overflow: auto; font-family: Consolas, monospace; text-align: center }
+.line { display: flex; justify-content: space-between; gap: 12px; text-align: left }
+@media (max-width: 720px) {
+  .layout { display: block }
+  nav { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px }
+  nav h2, nav p { margin: 0 8px 0 0 } nav .out { margin: 0 }
+  main { padding: 12px } .two { grid-template-columns: 1fr }
+}
+@media print {
+  body * { visibility: hidden }
+  .receipt, .receipt * { visibility: visible }
+  .overlay { position: absolute; background: none; display: block; padding: 0 }
+  .receipt { border: 0; margin: 0; max-height: none; overflow: visible }
+  .noprint { display: none }
+}
